@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" alt="Jeel Tayibeen TV logo" width="180">
+  <img src="docs/cover.webp" alt="تلفاز جيل الطيبين — طفلان يشاهدان التلفاز في ضوء العصر" width="100%">
 </p>
 
 <h1 align="center">Jeel Tayibeen TV · تلفاز جيل الطيبين</h1>
