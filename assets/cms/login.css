@@ -1,0 +1,314 @@
+html:not(.tv-auth-ok) body > :not(#tv-auth-gate):not(script) {
+  visibility: hidden !important;
+}
+#tv-auth-gate {
+  position: fixed !important;
+  inset: 0;
+  z-index: 2147483647 !important;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at top, #25366b, #050c34 70%);
+  padding: 18px;
+  overflow: auto;
+  font-family: Cairo, Arial, sans-serif;
+}
+#tv-auth-confirm-row[hidden],
+#tv-auth-current-row[hidden],
+#tv-auth-forgot[hidden],
+#tv-auth-gate[hidden],
+#tv-auth-key-row[hidden],
+#tv-auth-account[hidden],
+#tv-auth-form[hidden] {
+  display: none !important;
+}
+#tv-auth-gate .auth-card {
+  width: min(100%, 390px);
+  box-sizing: border-box;
+  padding: 26px;
+  background: #101a3b;
+  border: 1px solid #52618a;
+  border-radius: 18px;
+  box-shadow: 0 18px 60px #0008;
+  text-align: center;
+}
+#tv-auth-gate label {
+  display: block;
+  text-align: right;
+  margin: 12px 0 4px;
+}
+#tv-auth-gate input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  background: #080f27;
+  color: white;
+  user-select: text;
+}
+#tv-auth-gate button,
+#tv-auth-account button {
+  padding: 9px 15px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+#tv-auth-gate button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+#tv-auth-submit {
+  width: 100%;
+  margin-top: 16px;
+}
+#tv-auth-switch {
+  background: transparent !important;
+  margin-top: 8px;
+  color: #93c5fd !important;
+}
+#tv-auth-message {
+  min-height: 24px;
+  color: #fbbf24;
+  font-size: 14px;
+  margin-top: 12px;
+}
+#tv-auth-account {
+  font-family: Cairo, Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  font-size: 12px;
+}
+body.tv-mode-active #tv-auth-account,
+body.tv-fullscreen-mode #tv-auth-account {
+  display: none !important;
+}
+
+#tv-auth-gate[hidden] {
+  display: none !important;
+}
+.auth-card {
+  max-height: 94dvh;
+  overflow: auto;
+}
+.auth-card a {
+  display: block;
+  margin-top: 10px;
+  color: #a5dffc;
+}
+#tv-auth-price {
+  margin: 10px 0;
+}
+body {
+  color: white;
+}
+#tv-auth-gate [hidden] {
+  display: none !important;
+}
+#tv-auth-gate button {
+  margin-block: 6px;
+}
+#forgot,
+#switch {
+  background: transparent !important;
+  color: #addcff !important;
+}
+#tv-auth-gate {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 65px);
+  background: #080b15 !important;
+  padding: 20px !important;
+  isolation: isolate;
+}
+#tv-auth-gate::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #080b15aa, #080b15ee),
+    url("../../time-machine/open.webp") center/cover;
+  filter: blur(18px);
+  z-index: -1;
+}
+#machine-stage {
+  position: relative;
+  flex: 0 1 540px;
+  width: min(48vw, 540px);
+  aspect-ratio: 896/1200;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 20px 70px #000b;
+  transition: transform 1.2s ease;
+}
+#machine-stage img,
+#machine-smoke {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#machine-closed {
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+#machine-smoke {
+  opacity: 0;
+  mix-blend-mode: screen;
+  object-fit: cover;
+  transition: opacity 0.7s;
+  pointer-events: none;
+}
+#tv-auth-gate .auth-card {
+  flex: 0 1 390px;
+  background: linear-gradient(150deg, #202b3aee, #090f1bee);
+  border: 1px solid #68798b;
+  transition:
+    opacity 0.35s,
+    transform 0.5s;
+  box-shadow: 0 20px 60px #000b;
+}
+#tv-auth-gate input {
+  border-color: #536579;
+  background: #090e17;
+}
+#tv-auth-submit {
+  background: linear-gradient(#42627b, #263a50) !important;
+  border: 1px solid #8295a5;
+}
+#tv-auth-gate.departing .auth-card {
+  opacity: 0;
+  transform: translateX(30px);
+  pointer-events: none;
+}
+#tv-auth-gate.departing #machine-stage {
+  transform: scale(1.04);
+}
+#tv-auth-gate.sealed #machine-closed {
+  opacity: 1;
+}
+#tv-auth-gate.steaming #machine-smoke {
+  opacity: 1;
+}
+#machine-fade {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.85s;
+}
+#tv-auth-gate.departed #machine-fade {
+  opacity: 1;
+}
+#tv-preview-panel {
+  z-index: 20 !important;
+}
+@media (max-width: 700px) {
+  #tv-auth-gate {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  #machine-stage {
+    flex: none;
+    width: min(70vw, 260px);
+  }
+  #tv-auth-gate .auth-card {
+    flex: none;
+    width: min(100%, 390px);
+    padding: 16px;
+  }
+}
+
+#tv-auth-offers[hidden],
+#tv-preview-panel[hidden] {
+  display: none !important;
+}
+#tv-auth-offers {
+  border-top: 1px solid #52618a;
+  margin-top: 14px;
+  padding-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+#tv-auth-offers a {
+  display: block;
+  background: #16834b;
+  color: white;
+  padding: 11px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+#tv-auth-offers #tv-preview-open {
+  background: #25366b;
+  border: 1px solid #64748b;
+}
+#tv-preview-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: #050c34f5;
+  overflow: auto;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#tv-preview-panel .preview-card {
+  width: min(100%, 760px);
+  margin: auto;
+  background: #101a3b;
+  border: 1px solid #52618a;
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+}
+#tv-preview-video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  background: #000;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  margin: 12px 0;
+}
+#tv-preview-channels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+#tv-preview-channels button[aria-pressed="true"] {
+  background: #16834b;
+}
+#tv-preview-status {
+  color: #fbbf24;
+  min-height: 24px;
+}
+
+#tv-auth-gate h1 {
+  font-size: 23px;
+  font-weight: bold;
+}
+#switch,
+#forgot {
+  font-size: 14px;
+}
+#tv-preview-channels button {
+  width: auto;
+}
+.v2 #tv-preview-panel {
+  background: #140c07ed;
+}
+.v2 #tv-preview-panel .preview-card {
+  background: #31251f;
+  border-color: #83634b;
+}

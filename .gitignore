@@ -1,0 +1,21 @@
+# Local data created after installation (accounts, settings, media)
+/runtime/*
+!/runtime/*/
+/runtime/*/*
+!/runtime/*/.keep
+/app/hosting.php
+
+# Channel videos: add your own, never commit them
+/spacetoon/*
+/mbc3/*
+/Arteenz/*
+/spacepower/*
+!/spacetoon/.keep
+!/mbc3/.keep
+!/Arteenz/.keep
+!/spacepower/.keep
+
+*.part
+__pycache__/
+.DS_Store
+Thumbs.db

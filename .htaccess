@@ -1,0 +1,36 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<RequireAny>
+    Require local
+    Require ip 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+</RequireAny>
+
+RewriteEngine On
+RewriteRule ^(?:app|runtime|tools)(?:/|$) - [F,END,NC]
+RewriteRule ^(?:Read\.me|README\.md|\.gitignore)$ - [F,END,NC]
+RewriteRule ^api/(.+)$ api.php?route=api/$1 [END,QSA]
+RewriteRule ^m/v/([A-Za-z0-9_-]+)(?:\.mp4)?$ media.php?v=$1 [END]
+RewriteRule ^m/p/([A-Za-z0-9_-]+)$ preview.php?v=$1 [END]
+RewriteRule ^m/(.+)$ api.php?route=m/$1 [END,QSA]
+RewriteCond %{REQUEST_URI} ^(/(?:[A-Za-z0-9_~-]+/)*)v[12]/$
+RewriteRule ^v([12])/$ %1v$1 [R=302,END]
+RewriteRule ^v([12])$ index.php?theme=v$1 [END,QSA]
+RewriteRule ^tv(?:\.html)?$ index.php?classic=1 [END]
+RewriteRule ^(?:rooms|index)(?:\.html)?$ index.php [END]
+RewriteRule ^magazine(?:\.html)?$ index.php?room=magazines [END]
+RewriteRule ^karaoke(?:\.html)?$ index.php?room=karaoke [END]
+RewriteCond %{REQUEST_URI} ^(/(?:[A-Za-z0-9_~-]+/)*)cd-room(?:/.*)?$
+RewriteRule ^cd-room(?:/.*)?$ %1index.php?room=games [R=302,END]
+RewriteRule ^collection/(karaoke|magazines)/([a-zA-Z0-9_-]+)\.(mp3|mp4|pdf|json)$ library.php?kind=$1&id=$2&asset=$3 [END]
+RewriteRule ^game/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_./-]+)$ library.php?kind=games&id=$1&asset=$2 [END]
+RewriteRule ^data(?:/|$) - [F,END,NC]
+RewriteRule ^(?:spacetoon|mbc3|Arteenz|spacepower)(?:/|$) - [F,END,NC]
+RewriteRule ^(?:(?:time-machine|room-transition)/[a-z-]+|static)\.mp4$ - [END]
+RewriteRule \.(?:mp4|webm|mov|m4v|m3u8|ts|part)$ - [F,END,NC]
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "same-origin"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+</IfModule>

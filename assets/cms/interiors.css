@@ -1,0 +1,168 @@
+body.v2 {
+  background: radial-gradient(ellipse at 50% 0, #4b2e1d, #110c09 68%) fixed;
+  color: #f5e4ca;
+  font-family: Cairo, Tahoma, sans-serif;
+}
+.v2 header {
+  background: linear-gradient(#2b1d14, #160e09);
+  border-bottom: 1px solid #d7ae704a;
+  color: #f4cd94;
+}
+.v2 button:not(.disc, .song, .issue, .game-row, .corner, [data-nes]) {
+  background: linear-gradient(#534034, #241913);
+  border: 1px solid #876547;
+  color: #ffe0b6;
+  box-shadow:
+    inset 0 1px #fff2,
+    0 3px 7px #0006;
+}
+.v2 button:hover {
+  filter: brightness(1.15);
+}
+.v2 .performance,
+.v2 .console,
+.v2 .lyrics {
+  background: linear-gradient(130deg, #271a15, #100c0a);
+  border-color: #966d46;
+  box-shadow: 0 16px 35px #0006;
+}
+.v2 .stage {
+  background: var(--roomPhotos, url(../scene/rooms.webp)) 100% 0 / 200.5% auto no-repeat;
+}
+.v2 .stage :is(.mic, .floor, .valance, .curtain, .beam, .spot) {
+  display: none;
+}
+.v2 .stage .wall {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  inset: 8% 9% 21%;
+}
+.v2 .projection {
+  box-shadow:
+    0 10px 28px #000d,
+    inset 0 0 18px #000;
+  border: 3px solid #3b2419;
+  background: #0c0806;
+}
+.v2 .stage:has(.idle:not([hidden])) .wall {
+  inset: 0 0 23%;
+}
+.v2 .stage:has(.idle:not([hidden])) .projection {
+  background: linear-gradient(transparent 40%, #150801ab);
+  border: 0;
+  box-shadow: none;
+  align-items: end;
+  padding-bottom: 12px;
+}
+.v2 .performance .controls,
+.v2 .console-top {
+  background: #201511;
+  border-color: #795433;
+}
+.v2 .console input {
+  background: #0f0a07;
+  color: #f6d7a6;
+  border-color: #b68754;
+}
+.v2 .song {
+  background: #211815;
+  border-color: #735335;
+}
+.v2 .song.active {
+  border-color: #ffcf84;
+}
+.v2 .song strong,
+.v2 .lyrics-meta,
+.v2 .console-top h2 {
+  color: #f3c082;
+}
+.v2.games .room {
+  background:
+    linear-gradient(#130d0870, #160904be),
+    var(--roomPhotos, url(../scene/rooms.webp)) 100% 100% / 201% auto;
+  box-shadow:
+    inset 0 0 60px #170b02,
+    0 14px 46px #0009;
+}
+.v2.games .room:after {
+  background:
+    linear-gradient(#5c361b77, #211005aa),
+    repeating-linear-gradient(1deg, #7f4929 1px, #85502f 2px, #5c371c 3px);
+}
+.v2.games .room:not(.windows) .tv {
+  background: linear-gradient(
+    128deg,
+    #f9e7bc,
+    #af9d7f 39%,
+    #8d775e 88%,
+    #6b5244
+  );
+  box-shadow:
+    inset 2px 3px 3px #fff7,
+    inset -4px -5px 5px #4d3826,
+    10px 11px 0 #584434,
+    12px 14px 0 #241509,
+    15px 22px 20px #000b;
+}
+.v2.games .tower {
+  background: linear-gradient(
+    95deg,
+    #b6a98a,
+    #eee0c3 6%,
+    #bcad92 85%,
+    #96856a 96%,
+    #5f5141
+  );
+  box-shadow:
+    inset 2px 2px #fff8,
+    9px 11px #4d3826,
+    13px 15px 12px #000a;
+}
+.v2.games .disc {
+  box-shadow:
+    inset 0 0 0 2px #fff6,
+    0 1px 0 #ffffffe0,
+    1px 6px 8px #000c;
+}
+.v2.games .disc:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    transparent,
+    #fee9c375,
+    transparent 30%,
+    #78e3fa7a,
+    transparent 60%,
+    #ff8fe241,
+    transparent
+  );
+}
+.v2.magazines .cabinet {
+  background: linear-gradient(105deg, #3e271cc7, #190e09e0);
+  border: 1px solid #c99d6d8a;
+  box-shadow:
+    inset 0 1px #fff3,
+    0 20px 45px #140901b3;
+  backdrop-filter: blur(5px);
+}
+.v2.magazines .library-title {
+  color: #ffdfad;
+  text-shadow: 0 2px 5px #000;
+}
+@media (max-width: 760px) {
+  .v2 .performance .controls {
+    justify-content: center;
+    padding: 6px;
+    gap: 6px;
+  }
+  .v2 .performance .controls button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .v2.games .room {
+    background-size: auto 205%;
+  }
+}

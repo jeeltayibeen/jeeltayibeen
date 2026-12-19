@@ -1,0 +1,19 @@
+
+{
+  "id": "./",
+  "name": "تلفاز جيل الطيبين",
+  "short_name": "جيل الطيبين",
+  "lang": "ar",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050c34",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}

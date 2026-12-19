@@ -1,0 +1,526 @@
+.v2 {
+  --bg: #100e0c;
+}
+.v2:not(.television) {
+  background:
+    linear-gradient(140deg, #15100cca, #0b0c11da 55%, #120e0bbf),
+    var(--room, none) center/cover fixed,
+    #0e0d0c;
+}
+.v2 header {
+  background: #100d0ab3;
+  border-bottom: 1px solid #f2c18240;
+}
+.v2 .room-page {
+  background: none;
+}
+.v2 .room-wrap {
+  width: min(100%, 920px);
+}
+.v2 .room-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #69534366, transparent 70%),
+    linear-gradient(145deg, #352a23ed, #13100fed);
+  border: 1px solid #e5bf8854;
+  box-shadow:
+    inset 0 1px 1px #fffffe33,
+    0 18px 44px #0009;
+}
+.v2 .room-card:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(135deg, #fff1, transparent 35%),
+    radial-gradient(ellipse at 50% 54%, #0007, transparent 45%);
+  pointer-events: none;
+}
+.v2 .room-card:hover {
+  color: white;
+  border-color: var(--accent);
+  box-shadow:
+    0 22px 50px #000a,
+    inset 0 0 36px #ffd3961c;
+}
+.v2 .room-card p {
+  color: #e0d3c4;
+}
+.v2 .room-card h2,
+.v2 .edition,
+.v2 .collection h2,
+.v2 #tv-auth-account a {
+  color: var(--accent);
+}
+.v2 .room-enter,
+.v2 #tv-auth-submit {
+  background: linear-gradient(#ffdfaa, var(--accent)) !important;
+  border: 1px solid #fff6 !important;
+  box-shadow:
+    0 3px 0 #805332,
+    0 7px 10px #0007;
+  color: #2a1a0b !important;
+  border-radius: 30px;
+}
+.v2 .tile img {
+  border: 1px solid #dfbf8b45;
+  border-radius: 8px;
+}
+.v2 #tv-auth-gate:before {
+  background:
+    linear-gradient(110deg, #0a07057a, #120e0ce6),
+    url("../../time-machine/open.webp") center/cover;
+  filter: blur(14px);
+}
+.v2 #tv-auth-gate .auth-card {
+  border: 1px solid #eac89570;
+  background: linear-gradient(145deg, #46382de8, #171412f5 70%);
+  backdrop-filter: blur(15px);
+  box-shadow:
+    0 24px 90px #000b,
+    inset 0 1px #ffefca4a;
+  border-radius: 25px;
+}
+.v2 #machine-stage {
+  box-shadow:
+    0 20px 74px #000c,
+    0 0 0 1px #ffdc9780;
+  border-radius: 24px;
+}
+.v2 #tv-auth-gate input {
+  background: #120f0d;
+  color: #fff;
+  border: 1px solid #b495704f;
+  border-radius: 10px;
+}
+.v2 #tv-auth-gate input:focus {
+  outline: 2px solid var(--accent);
+}
+.v2 #tv-auth-gate .auth-card a,
+.v2 #switch,
+.v2 #forgot {
+  color: var(--accent) !important;
+}
+/* Each room occupies one quadrant of the same photographic set. */
+.v2 .room-wrap {
+  max-width: 1050px;
+  width: 100%;
+}
+.v2 .room-grid {
+  gap: 24px;
+}
+.v2 .room-grid .room-card {
+  padding: 0 0 22px;
+  max-width: none;
+  box-shadow:
+    0 16px 36px #0008,
+    inset 0 1px #ffdfac30;
+}
+.v2 .room-card > div:first-child {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.8;
+  margin: 0 0 12px;
+  padding: 0;
+  transform: none;
+  filter: none;
+  border: 0;
+  border-radius: 0;
+  background: var(--roomPhotos, url(../scene/rooms.webp)) 0 0/200.6% auto no-repeat;
+  box-shadow: inset 0 -44px 40px -30px #120f0df2;
+  transition: filter 0.3s;
+}
+.v2 .room-grid .room-card:hover > div {
+  filter: brightness(1.14);
+}
+.v2 .room-grid .room-card .mini-stage {
+  background-position: 100% 0;
+}
+.v2 .room-grid .room-card .mini-magazine {
+  background-position: 0 100%;
+}
+.v2 .room-grid .room-card .mini-cd {
+  background-position: 100% 100%;
+}
+.v2 .room-card > div > *,
+.v2 .room-card > div:before,
+.v2 .room-card > div:after {
+  display: none;
+}
+.v2 .room-grid .room-card h2 {
+  font-size: 23px;
+  line-height: 1.5;
+  margin: 6px 12px;
+}
+.v2 .room-grid .room-card p {
+  padding: 0 10px;
+}
+.v2 .room-soon {
+  color: #e7c39a;
+  border-color: #d6ac7a69;
+}
+.v2 .room-enter {
+  font-size: 14px;
+  padding: 7px 25px;
+}
+.v2.television:not(.tv-mode-active):not(.tv-fullscreen-mode) {
+  background:
+    radial-gradient(ellipse at 50% 36%, #3319098a, #0d0805ec 90%),
+    var(--room) center/cover fixed;
+}
+.v2 #space-warp-bg,
+.v2 #space-mist-layer {
+  opacity: 0;
+}
+.v2 .scene-row {
+  gap: clamp(10px, 1.6vw, 26px);
+  max-width: 1750px;
+}
+.v2 .left-game-stage {
+  width: clamp(136px, 13vw, 196px);
+}
+.v2 .remote-stage {
+  width: clamp(158px, 13.6vw, 206px);
+  transform: rotateY(-5deg) rotateZ(1.5deg);
+}
+.v2 .remote-stage > #next-section {
+  filter: saturate(0.68) sepia(0.14);
+  margin-bottom: 18px;
+  max-width: 100%;
+}
+.v2 #next-section + div,
+.v2 .remote-shell > .pointer-events-none {
+  display: none !important;
+}
+.v2 .remote-shell {
+  background:
+    repeating-linear-gradient(
+      9deg,
+      #fff0 0 1px,
+      #ffecd008 1px 2px,
+      #0001 2px 3px
+    ),
+    linear-gradient(
+      92deg,
+      #0d0c0c,
+      #453f38 3%,
+      #72695c 6%,
+      #413d38 9%,
+      #312f2c 20%,
+      #222221 70%,
+      #292826 89%,
+      #44423f 94%,
+      #151411 98%
+    );
+  box-shadow:
+    inset 0 2px 1px #e8dbbf77,
+    inset 0 -6px 6px #080706,
+    inset 2px 0 2px #b39c7c66,
+    0 2px #746959,
+    0 4px #0c0b09,
+    0 8px #302920,
+    0 10px #080604,
+    6px 22px 18px #000b;
+  border: 2px solid #161411;
+  border-radius: 24% 24% 23% 23% / 11% 11% 8% 8%;
+  padding: 30px 13% 36px;
+}
+.v2 .remote-shell::before {
+  content: "";
+  position: absolute;
+  inset: 7px 10px 14px;
+  border-radius: inherit;
+  box-shadow:
+    0 1px #e0ccb736,
+    inset 0 1px 1px #0009;
+  pointer-events: none;
+}
+.v2 .remote-shell::after {
+  content: "";
+  position: absolute;
+  bottom: 17px;
+  left: 32%;
+  width: 36%;
+  height: 9px;
+  background: repeating-linear-gradient(
+    #0a0909 0 1px,
+    #6b605455 2px,
+    transparent 3px
+  );
+}
+.v2 .remote-shell .remote-btn {
+  background: linear-gradient(
+    160deg,
+    #625f5b,
+    #363534 43%,
+    #272624 75%,
+    #312f2b
+  ) !important;
+  border: 1px solid #151411 !important;
+  border-radius: 10px;
+  box-shadow:
+    inset 1px 1px 1px #fff5,
+    inset -1px -2px 2px #0006,
+    0 3px 0 #131211,
+    0 4px 1px 1px #030302,
+    0 6px 1px #90816873,
+    2px 7px 6px #000a !important;
+  filter: none !important;
+  transition:
+    transform 0.12s,
+    filter 0.12s;
+  overflow: hidden;
+}
+.v2 .remote-shell .remote-btn:hover {
+  filter: brightness(1.25) !important;
+}
+.v2 .remote-shell .remote-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px #000,
+    inset 0 2px 4px #000a !important;
+}
+.v2 .remote-shell .remote-btn img {
+  max-width: 92%;
+  max-height: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px #0009);
+}
+.v2 .remote-channel-grid {
+  gap: 11px 9px;
+  padding: 12px 0 6px;
+  border-top: 1px solid #ffffff16;
+  box-shadow: 0 -1px #0008;
+}
+.v2 .remote-channel-grid button {
+  height: clamp(38px, 3.5vw, 51px);
+}
+.v2 #btn-vol-minus,
+.v2 #btn-vol-plus {
+  width: 43%;
+  height: 32px;
+  border-radius: 14px;
+}
+.v2 #btn-vol-minus span {
+  height: 3px;
+  width: 16px;
+}
+.v2 #btn-play-toggle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 38% 20%,
+    #ef5d41,
+    #961c10 66%,
+    #4b0904
+  ) !important;
+  outline: 2px solid #bea37b66;
+  outline-offset: 4px;
+  margin: 9px auto;
+}
+.v2 #btn-play-toggle svg {
+  display: none;
+}
+.v2 #btn-play-toggle:after {
+  content: "⏻";
+  font: 26px/1 Arial;
+  color: ivory;
+  text-shadow: 0 1px #000;
+}
+.v2 #tv-auth-account {
+  padding: 8px 16px;
+  gap: 14px;
+  border-radius: 20px;
+  background: #100d0bd1;
+}
+.v2 .broadcast-schedules button,
+.v2 .left-game-box,
+.v2 #jt-opinion,
+.v2 #jt-opinion button {
+  color: #ffe6c1;
+  background: linear-gradient(#463b32, #221c18);
+  border: 1px solid #d2b08466;
+  box-shadow:
+    inset 0 1px #fff3,
+    0 5px 10px #0008;
+  border-radius: 10px;
+}
+/* The physical bezel is 1536 × 1024. The glass spans x=332..1202, y=86..738. */
+body.v2:not(.tv-mode-active):not(.tv-fullscreen-mode)
+  .tv-stage:not(:fullscreen):not(.is-viewport-tv-mode) {
+  position: relative;
+  transform: none;
+  aspect-ratio: 3/2;
+  width: 68vw;
+  max-width: 1160px;
+  flex: 1 1 auto;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 22px 42px #0009;
+  background: var(--tvFrame, url(../scene/tv.webp)) center / 100% 100% no-repeat;
+  container-type: inline-size;
+}
+.v2 .tv-stage:not(:fullscreen):not(.is-viewport-tv-mode) .wood-side-panel {
+  display: none;
+}
+.v2
+  .tv-stage:not(:fullscreen):not(.is-viewport-tv-mode)
+  > .flex
+  > .items-stretch {
+  position: absolute;
+  left: 21.65%;
+  top: 8.38%;
+  width: 56.6%;
+  height: 63.65%;
+}
+.v2 .tv-stage:not(:fullscreen):not(.is-viewport-tv-mode) .crt-screen-shell {
+  border: 0;
+  box-shadow: inset 0 0 24px #0009;
+  border-radius: 50% / 7%;
+  clip-path: url(#tv-glass);
+}
+.v2
+  .tv-stage.is-powered-off:not(:fullscreen):not(.is-viewport-tv-mode)
+  .crt-screen-shell {
+  opacity: 0;
+}
+.v2 .tv-stage:not(:fullscreen):not(.is-viewport-tv-mode) .wood-bottom-rail {
+  position: absolute;
+  left: 18.65%;
+  top: 77.2%;
+  width: 62.6%;
+  height: 5.65%;
+  padding: 0 2%;
+  background: linear-gradient(
+    95deg,
+    #633f2b,
+    #bd956e 26%,
+    #795438 57%,
+    #634634
+  );
+  border: 0;
+  box-shadow:
+    inset 0 1px #f2bd8288,
+    inset 0 -1px #110805;
+}
+.v2 .wood-bottom-rail > div:first-child {
+  gap: 1.15cqw;
+}
+.v2 .wood-bottom-rail .tactile-tv-btn {
+  background: linear-gradient(#4d4239, #191511);
+  box-shadow:
+    0 1px 2px #0c0604,
+    inset 0 1px 1px #e2d1ba73;
+  color: #ffebbf;
+  white-space: nowrap;
+}
+.v2 .wood-bottom-rail .rounded-full {
+  width: 1.8cqw;
+  height: 1.8cqw;
+}
+.v2 .wood-bottom-rail .flex-col {
+  gap: 0.15cqw;
+}
+.v2 .wood-bottom-rail span,
+.v2 .wood-bottom-rail .flex-col > div {
+  font-size: 0.78cqw;
+  line-height: 1;
+}
+.v2 #tayebeen-logo-img {
+  height: 3.55cqw;
+  max-height: 100%;
+}
+.v2 #tv-btn-power {
+  background: linear-gradient(#ba3622, #54100d);
+}
+@media (max-width: 1120px) {
+  body.v2:not(.tv-fullscreen-mode):not(.tv-mode-active)
+    .tv-stage:not(:fullscreen):not(.is-viewport-tv-mode) {
+    margin-bottom: 62px;
+  }
+  .v2 .tv-stage:not(:fullscreen):not(.is-viewport-tv-mode) .wood-bottom-rail {
+    background: linear-gradient(#443327, #211913);
+    width: 100%;
+    height: 56px;
+    top: 100%;
+    left: 0;
+    border-radius: 0 0 10px 10px;
+  }
+  .v2 .wood-bottom-rail .rounded-full {
+    width: 18px;
+    height: 18px;
+  }
+  .v2 .wood-bottom-rail span,
+  .v2 .wood-bottom-rail .flex-col > div {
+    font-size: 8px;
+  }
+  .v2 #tayebeen-logo-img {
+    height: 34px;
+  }
+}
+@media (max-width: 900px) {
+  body.v2:not(.tv-mode-active):not(.tv-fullscreen-mode) .scene-row {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-inline: 6px;
+  }
+  body.v2:not(.tv-mode-active):not(.tv-fullscreen-mode)
+    .tv-stage:not(:fullscreen):not(.is-viewport-tv-mode) {
+    order: -1;
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+  }
+  .v2 .remote-shell {
+    padding-top: 21px;
+    padding-bottom: 26px;
+  }
+  .v2 .remote-shell::after {
+    bottom: 11px;
+  }
+  .v2 .remote-shell > .relative {
+    gap: 9px;
+  }
+  .v2 #btn-play-toggle {
+    width: 42px;
+    height: 42px;
+  }
+  .v2 .remote-stage {
+    min-width: 145px;
+  }
+  .v2 .room-grid {
+    gap: 16px;
+  }
+}
+@media (max-width: 530px) {
+  .v2 .wood-bottom-rail > div:last-child {
+    display: none;
+  }
+  .v2 .wood-bottom-rail > div:first-child {
+    width: 100%;
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .v2 .wood-bottom-rail button:not(.rounded-full) {
+    font-size: 9px;
+    padding: 6px 4px;
+  }
+}
+
+@media (min-width: 901px) {
+  .v2 .scene-row {
+    width: 97%;
+  }
+}
+@media (max-width: 900px) {
+  .v2 .left-game-stage {
+    margin-top: 16px;
+  }
+}

@@ -1,0 +1,49 @@
+.v1 {
+  --bg: #050c34;
+}
+.v1 .room-card h2,
+.v1 .room-card:hover {
+  color: var(--accent);
+}
+.v1 .primary {
+  background: var(--accent);
+}
+.v1 .tile img {
+  border: 1px solid #ffffff38;
+}
+.v1 #tv-auth-account a {
+  padding: 6px 12px;
+  background: #25366b;
+  border-radius: 8px;
+}
+.v1 #tv-auth-submit {
+  border-color: var(--accent) !important;
+}
+
+.v1 .room-grid .room-card h2 {
+  color: #ffe49a;
+  font-size: 25px;
+  font-weight: 400;
+  margin: 0.83em 0;
+}
+.v1 .room-logo {
+  max-height: 100px;
+  height: auto;
+  margin: auto;
+}
+.v1 .room-page {
+  min-height: calc(100vh - 52px);
+  font-weight: 400;
+  line-height: normal;
+}
+.v1 .room-wrap h1 {
+  font-weight: 400;
+  margin: 0.67em auto;
+}
+.v1 .room-wrap p {
+  font-size: 16px;
+  margin: 1em auto;
+}
+.v1 .room-grid .room-card {
+  padding: 30px;
+}

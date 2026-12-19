@@ -1,0 +1,418 @@
+.nes-panel {
+  position: absolute;
+  inset: 0;
+  background: #080c17;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font:
+    13px Arial,
+    sans-serif;
+  color: #e3e9f6;
+  text-align: left;
+  overflow: hidden;
+}
+.nes-menu-head {
+  padding: 9px 10px 5px;
+  background: linear-gradient(90deg, #162955, #1b4682);
+  text-align: center;
+  border-bottom: 2px solid #eed36d;
+}
+.nes-menu-title {
+  font: bold clamp(12px, 2vw, 20px) Arial;
+  letter-spacing: 1px;
+  color: #ffdb66;
+  text-shadow: 1px 2px #000;
+}
+.nes-menu-head small {
+  font-size: 10px;
+  color: #d2ddf0;
+}
+.nes-search {
+  border: 1px solid #586f9b;
+  border-radius: 3px;
+  background: #0d162e;
+  color: #fff;
+  font: inherit;
+  margin: 6px 9px 3px;
+  padding: 5px 7px;
+  min-width: 0;
+  outline: none;
+}
+.nes-filters {
+  display: flex;
+  gap: 4px;
+  padding: 2px 9px 5px;
+}
+.nes-filters button {
+  flex: 1;
+  text-align: center;
+  background: #192849;
+  border: 1px solid #4a608c;
+  color: #cbd7e8;
+  padding: 4px;
+  font: 11px Arial;
+  border-radius: 2px;
+}
+.nes-filters button.active {
+  background: #e9cc71;
+  color: #1b2433;
+  border-color: #f6e09d;
+  font-weight: bold;
+}
+.nes-game-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 3px;
+  padding: 4px 8px 9px;
+  overflow: auto;
+  scrollbar-color: #5575a5 #101b34;
+  flex: 1;
+  min-height: 0;
+}
+.nes-game-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  font: 12px Arial;
+  min-height: 34px;
+  min-width: 0;
+  text-align: left;
+  background: #131f3a;
+  color: #e8eefb;
+  border: 1px solid #304261;
+  border-radius: 3px;
+}
+.nes-game-row:hover,
+.nes-game-row:focus-visible {
+  color: #151820;
+  background: #e9cc71;
+  outline: none;
+}
+.nes-slot {
+  font: 11px monospace;
+  color: #f1cc70;
+  flex: 0 0 auto;
+}
+.nes-game-row:hover .nes-slot {
+  color: #39425a;
+}
+.nes-game-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nes-thumb {
+  width: 32px;
+  height: 30px;
+  object-fit: cover;
+  image-rendering: pixelated;
+  flex: 0 0 auto;
+  background: #000;
+}
+.nes-experimental {
+  color: #e5a24c;
+  font-weight: bold;
+  border: 1px solid #946b33;
+  padding: 0 3px;
+  margin-left: auto;
+}
+.nes-playing {
+  display: grid;
+  place-items: center;
+  background: #000;
+  overflow: hidden;
+}
+.nes-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  outline: none;
+  touch-action: none;
+}
+.nes-loading,
+.nes-error,
+.nes-empty {
+  margin: auto;
+  padding: 12px;
+  text-align: center;
+  line-height: 1.4;
+}
+.nes-panel > button {
+  margin: 6px;
+  align-self: center;
+  font-size: 12px;
+}
+.nes-controls {
+  padding: 10px 12px;
+  background: #222019;
+  border: 1px solid #5c5140;
+  border-radius: 8px;
+  margin: 10px 0;
+  direction: ltr;
+}
+.nes-controls[hidden] {
+  display: none !important;
+}
+.nes-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.nes-tools button {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.nes-pad-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin: 12px auto 5px;
+  flex-wrap: wrap;
+}
+.nes-dpad {
+  display: grid;
+  grid-template: repeat(3, 38px) / repeat(3, 38px);
+  gap: 1px;
+}
+.nes-pad-area button {
+  user-select: none;
+  touch-action: none;
+  background: #383530;
+  color: #fbf1d7;
+  border-radius: 4px;
+  padding: 0;
+  min-width: 38px;
+}
+.nes-dpad button:nth-child(1) {
+  grid-area: 1/2;
+}
+.nes-dpad button:nth-child(2) {
+  grid-area: 2/1;
+}
+.nes-dpad button:nth-child(3) {
+  grid-area: 2/3;
+}
+.nes-dpad button:nth-child(4) {
+  grid-area: 3/2;
+}
+.nes-dpad:after {
+  content: "";
+  grid-area: 2/2;
+  background: #232321;
+  border-radius: 3px;
+}
+.nes-pad-area button:active {
+  background: #9a7335;
+  transform: translateY(1px);
+}
+.nes-ab {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.nes-ab button {
+  height: 52px;
+  width: 52px;
+  border-radius: 50%;
+  background: #9b242e;
+  border: 4px solid #3b2525;
+  color: #fff;
+  font: bold 18px Arial;
+}
+.nes-middle {
+  display: flex;
+  gap: 10px;
+}
+.nes-middle button {
+  padding: 6px 9px;
+  font-size: 10px;
+  border-radius: 15px;
+}
+.nes-hint {
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #b8ac98;
+  direction: ltr;
+}
+@media (max-width: 550px) {
+  .nes-game-list {
+    grid-template-columns: 1fr;
+  }
+  .nes-thumb {
+    width: 24px;
+    height: 23px;
+  }
+  .nes-menu-title {
+    font-size: 11px;
+  }
+  .nes-menu-head {
+    padding: 4px;
+  }
+  .nes-search {
+    margin: 3px;
+    padding: 3px;
+  }
+  .nes-filters {
+    padding: 2px;
+  }
+  .nes-panel {
+    font-size: 10px;
+  }
+  .nes-game-row {
+    font-size: 10px;
+  }
+  .nes-pad-area {
+    gap: 8px;
+  }
+  .nes-dpad {
+    grid-template: repeat(3, 30px) / repeat(3, 30px);
+  }
+  .nes-pad-area button {
+    min-width: 30px;
+  }
+  .nes-ab button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* V12: show the original photo directly, with transparent clickable text regions. */
+.nes-photo-menu {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: #000;
+  overflow: hidden;
+}
+.nes-photo-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  user-select: none;
+}
+.nes-hit-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.nes-panel .nes-photo-hit,
+.nes-panel .nes-photo-page-hit {
+  position: absolute;
+  display: block;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 1px;
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.nes-panel .nes-photo-hit:hover,
+.nes-panel .nes-photo-hit:focus-visible,
+.nes-photo-menu.nes-key-choice .nes-photo-hit.active {
+  background: rgba(255, 255, 255, 0.18);
+  outline: 1px solid #fff;
+  box-shadow: 0 0 0 1px #201d16;
+  outline-offset: -1px;
+}
+.nes-panel .nes-photo-page-hit {
+  left: 8%;
+  top: 83%;
+  width: 24%;
+  height: 7%;
+}
+.nes-panel .nes-photo-page-hit:hover,
+.nes-panel .nes-photo-page-hit:focus-visible {
+  outline: 1px solid white;
+  box-shadow: 0 0 0 1px #231f19;
+  background: #fff2;
+}
+.nes-page-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0 16px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #25221a;
+  border: 1px solid #60523c;
+}
+.nes-page-controls[hidden] {
+  display: none !important;
+}
+.nes-page-controls button,
+.nes-page-controls select {
+  padding: 8px 14px;
+  background: #3a3226;
+  color: #f2ddae;
+  border: 1px solid #847454;
+  border-radius: 4px;
+  font:
+    600 13px system-ui,
+    Arial;
+  text-align: center;
+}
+.nes-page-controls button:hover,
+.nes-page-controls button:focus-visible {
+  background: #65523b;
+}
+.nes-page-counter {
+  color: #ccb78a;
+  padding: 0 7px;
+  font:
+    600 12px ui-monospace,
+    monospace;
+}
+.nes-page-retry {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+@media (max-width: 600px) {
+  .room:has(.nes-photo-menu) .desk {
+    padding: 14px 8px 0;
+    min-height: 0;
+  }
+  .room:has(.nes-photo-menu) .tv {
+    width: 100%;
+    padding: 8px;
+  }
+  .room:has(.nes-photo-menu) .tower {
+    display: none;
+  }
+  .room:has(.nes-photo-menu) .screen {
+    border-width: 5px;
+  }
+  .room:has(.nes-photo-menu) {
+    min-height: 0;
+    padding-bottom: 10px;
+  }
+  .nes-page-controls {
+    gap: 5px;
+  }
+  .nes-page-controls button,
+  .nes-page-controls select {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+}
