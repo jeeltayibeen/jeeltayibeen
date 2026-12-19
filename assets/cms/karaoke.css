@@ -1104,3 +1104,9 @@ main {
 [hidden] {
   display: none !important;
 }
+
+/* Word-by-word karaoke: each word fills from right to left while it is sung. */
+#line .word{--p:0%;color:transparent!important;text-shadow:none!important;background:linear-gradient(to left,#ffcf66 calc(var(--p) - 3%),#fff3d6 calc(var(--p) + 3%));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 8px #0007);transition:transform .2s ease,filter .2s ease;padding:0 .04em}
+#line .word.on:not(.active){--p:100%}
+#line .word.active{transform:translateY(-.08em) scale(1.08);filter:drop-shadow(0 0 12px #ffc65caa) drop-shadow(0 2px 6px #0008)}
+@media (prefers-reduced-motion:reduce){#line .word.active{transform:none}}

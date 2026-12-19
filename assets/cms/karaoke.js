@@ -113,13 +113,16 @@ async function choose(k) {
       music.src = url(k, "mp3");
       $("backing").hidden = false;
     }
-    lyrics = data.lines.map(([start, text], i, lines) => {
+    // A line may give the time of every word and when singing stops: [start, text, [word times], end].
+    lyrics = data.lines.map(([start, text, times, sung], i, lines) => {
       const end = lines[i + 1]?.[0] ?? start + 5,
-        parts = text.trim().split(/\s+/);
+        parts = text.trim().split(/\s+/),
+        timed = Array.isArray(times) && times.length === parts.length;
       const words = parts.map((text, j) => ({
         text,
-        start: start + (j * (end - start)) / parts.length,
+        start: timed ? times[j] : start + (j * (end - start)) / parts.length,
       }));
+      if (timed && Number.isFinite(sung)) words[words.length - 1].end = sung;
       return { start, end, words };
     });
   } catch (e) {
@@ -175,6 +178,13 @@ function draw() {
         started = t >= l.start && t >= w.start;
       node.classList.toggle("on", started);
       node.classList.toggle("active", started && t < end);
+      node.style.setProperty(
+        "--p",
+        (started
+          ? Math.min(100, ((t - w.start) / Math.max(0.05, end - w.start)) * 100)
+          : 0
+        ).toFixed(1) + "%",
+      );
     });
   } else if (drawnLine !== mode) {
     const messages = {

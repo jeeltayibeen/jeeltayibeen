@@ -24,8 +24,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/v2-home.webp" alt="V2 premium theme: the rooms" width="49%">
-  <img src="docs/screenshots/v1-home.webp" alt="V1 classic theme: the rooms" width="49%">
+  <img src="docs/screenshots/demo-home.webp" alt="Home page: the login with the time machine" width="49%">
+  <img src="docs/screenshots/demo-portal.webp" alt="The portal: choose a room" width="49%">
 </p>
 
 ---
@@ -66,17 +66,19 @@
 
 ## Screenshots
 
-| Installer | Login (V2) |
-|---|---|
-| ![Installer](docs/screenshots/install.webp) | ![Login V2](docs/screenshots/v2-login.webp) |
+All screenshots come from the [live demo](https://jeeltayibeentv.web.app).
 
-| Live TV | CD room (V2) |
+| Home page (login) | Portal: the rooms |
 |---|---|
-| ![Live TV](docs/screenshots/tv.webp) | ![CD room](docs/screenshots/v2-room-games.webp) |
+| ![Home page](docs/screenshots/demo-home.webp) | ![Portal](docs/screenshots/demo-portal.webp) |
 
-| Magazines (V2) | Karaoke (V2) |
+| TV room: Spacetoon live | Karaoke room: lyrics synced word by word |
 |---|---|
-| ![Magazines](docs/screenshots/v2-room-magazines.webp) | ![Karaoke](docs/screenshots/v2-room-karaoke.webp) |
+| ![TV room](docs/screenshots/demo-tv.webp) | ![Karaoke room](docs/screenshots/demo-karaoke.webp) |
+
+| Magazines room: turning a page | CD room: the VCD-300 menu |
+|---|---|
+| ![Magazines room](docs/screenshots/demo-magazines.webp) | ![CD room](docs/screenshots/demo-games.webp) |
 
 | Admin: site settings | Admin: channels and sections |
 |---|---|
@@ -85,19 +87,6 @@
 | Admin: videos | Admin: access keys |
 |---|---|
 | ![Videos](docs/screenshots/admin-videos.webp) | ![Keys](docs/screenshots/admin-codes.webp) |
-
-<details>
-<summary>More screenshots (V1 classic theme)</summary>
-
-| Login (V1) | Video library (V1) |
-|---|---|
-| ![Login V1](docs/screenshots/v1-login.webp) | ![Videos V1](docs/screenshots/v1-room-video.webp) |
-
-| CD room (V1) | Magazines (V1) |
-|---|---|
-| ![CD room V1](docs/screenshots/v1-room-games.webp) | ![Magazines V1](docs/screenshots/v1-room-magazines.webp) |
-
-</details>
 
 ## Installation, step by step (Windows)
 
@@ -212,6 +201,8 @@ Example of `song-01.json` (times are in seconds):
 ```
 
 Set `"backing": true` if you added the instrumental MP3: viewers can then switch between the original voice and the instrumental.
+
+For a real karaoke, a line can also give the time of each word and the moment the singing stops: `[6.08, "قد لمعت عيناه", [6.08, 6.41, 7.33], 8.1]`. Each word then fills from right to left exactly while it is sung. Without these times, the words of a line share its duration evenly.
 
 ### Games (CD room)
 
@@ -373,17 +364,19 @@ Channel names and logos (Spacetoon, MBC3, Arteenz, Space Power…) are trademark
 <a id="ar-screenshots"></a>
 <img src="docs/ar/screenshots.png" alt="صور من الموقع" width="100%">
 
-| صفحة التثبيت | تسجيل الدخول (V2) |
-|---|---|
-| ![التثبيت](docs/screenshots/install.webp) | ![تسجيل الدخول](docs/screenshots/v2-login.webp) |
+كل الصور من [النسخة التجريبية](https://jeeltayibeentv.web.app).
 
-| التلفاز المباشر | غرفة الأقراص (V2) |
+| الصفحة الرئيسية (تسجيل الدخول) | البوابة: الغرف |
 |---|---|
-| ![التلفاز](docs/screenshots/tv.webp) | ![الأقراص](docs/screenshots/v2-room-games.webp) |
+| ![الصفحة الرئيسية](docs/screenshots/demo-home.webp) | ![البوابة](docs/screenshots/demo-portal.webp) |
 
-| إعدادات الموقع | إدارة الفيديوهات |
+| غرفة التلفاز: سبيستون مباشر | غرفة الكاريوكي: الكلمات متزامنة كلمة بكلمة |
 |---|---|
-| ![الإعدادات](docs/screenshots/admin-settings.webp) | ![الفيديوهات](docs/screenshots/admin-videos.webp) |
+| ![غرفة التلفاز](docs/screenshots/demo-tv.webp) | ![غرفة الكاريوكي](docs/screenshots/demo-karaoke.webp) |
+
+| غرفة المجلات: تقليب الصفحات | غرفة الأقراص: قائمة VCD-300 |
+|---|---|
+| ![غرفة المجلات](docs/screenshots/demo-magazines.webp) | ![غرفة الأقراص](docs/screenshots/demo-games.webp) |
 
 <a id="ar-install"></a>
 <img src="docs/ar/install.png" alt="التثبيت خطوة بخطوة" width="100%">
@@ -472,7 +465,7 @@ python tools/make_previews.py
 
 ### الكاريوكي
 
-ضع في `runtime/karaoke` ملفات بالاسم نفسه: الفيديو `song-01.mp4`، الغلاف `song-01.jpg`، الكلمات وتوقيتها `song-01.json`، والموسيقى بدون صوت `song-01.mp3` (اختياري). مثال على ملف الكلمات موجود في القسم الإنجليزي أعلاه، والأوقات بالثواني. اجعل `"backing": true` إذا أضفت ملف MP3.
+ضع في `runtime/karaoke` ملفات بالاسم نفسه: الفيديو `song-01.mp4`، الغلاف `song-01.jpg`، الكلمات وتوقيتها `song-01.json`، والموسيقى بدون صوت `song-01.mp3` (اختياري). مثال على ملف الكلمات موجود في القسم الإنجليزي أعلاه، والأوقات بالثواني. اجعل `"backing": true` إذا أضفت ملف MP3. ولكاريوكي حقيقي يمكن أن يحدد كل سطر وقت كل كلمة ووقت انتهاء الغناء: `[6.08, "قد لمعت عيناه", [6.08, 6.41, 7.33], 8.1]`، فتتلوّن كل كلمة من اليمين إلى اليسار أثناء غنائها تماماً.
 
 ### الألعاب (غرفة الأقراص)
 
