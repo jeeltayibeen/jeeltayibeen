@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const CMS_BUILD = '20261219.8';
+const CMS_BUILD = '20261219.9';
 
 // Settings shared by both themes. File paths are resolved locally, never fetched.
 function defaults(): array

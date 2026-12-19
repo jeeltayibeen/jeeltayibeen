@@ -776,74 +776,6 @@ body {
   object-fit: contain;
 }
 
-.book .mesh-leaf {
-  position: absolute;
-  inset: 0;
-  z-index: 12;
-  pointer-events: none;
-  transform-style: preserve-3d;
-  perspective: none;
-  overflow: visible;
-}
-
-.mesh-strip {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  transform-style: preserve-3d;
-  will-change: transform;
-  pointer-events: none;
-}
-
-.mesh-face {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: #f9f1df;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.mesh-face.reverse {
-  transform: rotateY(180deg);
-}
-
-.mesh-face img {
-  display: block;
-  position: absolute;
-  top: 0;
-  height: 100%;
-  max-width: none;
-  object-fit: contain;
-  background: #fffaf1;
-  pointer-events: none;
-  user-select: none;
-}
-
-.mesh-face:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(63, 38, 17, var(--dark, 0));
-  pointer-events: none;
-}
-
-.mesh-face.reverse:after {
-  background: rgba(63, 38, 17, var(--back-dark, 0));
-}
-
-.mesh-shadow {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  z-index: 7;
-  pointer-events: none;
-  background: #2b180c;
-  filter: blur(13px);
-  transform-origin: center;
-  opacity: 0;
-}
-
 .cover img {
   position: absolute;
   inset: 0;
@@ -913,3 +845,18 @@ body {
     transition: none;
   }
 }
+
+/* Real paper turn (page-curl.js) */
+.reader .book{touch-action:pan-y pinch-zoom;cursor:grab}
+.reader .book.turning{cursor:grabbing}
+.book .curl{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:visible}
+.curl-layer{position:absolute;top:0;overflow:hidden;background:#fbf7ec;transform-origin:0 0;pointer-events:none;will-change:clip-path,transform}
+.curl-layer img{display:block;width:100%;height:100%;object-fit:contain;background:#faf7ec;user-select:none;pointer-events:none}
+.curl-back img{transform:scaleX(-1)}
+.curl-cast{background:transparent}
+.curl-front.l:after,.curl-front.r:after{content:"";position:absolute;inset:0;pointer-events:none}
+.curl-front.l:after{background:linear-gradient(90deg,#fff0 79%,#2b1b1215 94%,#2b1b124b 99%,#2b1b125a)}
+.curl-front.r:after{background:linear-gradient(90deg,#2b1b1258,#2b1b121a 6%,transparent 20%)}
+.curl-wrap{position:absolute;inset:0;pointer-events:none}
+.curl-band{position:absolute;transform-origin:0 50%;pointer-events:none;z-index:1}
+.reader .corner{pointer-events:none}

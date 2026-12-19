@@ -263,8 +263,6 @@ function goto(n) {
   renderPages();
   remember();
 }
-// The page is a flexible 3D mesh made of individually rotated paper strips.
-const STRIPS = 28;
 let flipping = false;
 const soundFiles = [
   "page_flip_01.mp3",
@@ -345,220 +343,288 @@ $("sound-toggle").onclick = () => {
   displaySound();
   if (soundOn) unlockAudio();
 };
-function meshFace(src, index, w, stripW, reverse) {
-  const face = document.createElement("div");
-  face.className = "mesh-face" + (reverse ? " reverse" : "");
+// Real paper turn: the point of the page you grab follows the pointer, and the sheet folds along the
+// perpendicular bisector of that point and the pointer, as a real page does under a finger. The leaf
+// stays bound at the spine, its back face is the next page, and the fold casts light and shadow.
+const CURL_HOVER = 76;
+function curlBox(dir) {
+  const W = book.clientWidth,
+    h = book.clientHeight,
+    w = single ? W : W / 2;
+  const X0 = single || dir === 1 ? 0 : w,
+    S = single ? (dir === 1 ? w : 0) : w;
+  return { w, h, X0, S, free: S === X0 ? X0 + w : X0 };
+}
+function curlLayer(g, src, cls) {
+  const el = document.createElement("div");
+  el.className = "curl-layer " + cls;
+  el.style.left = g.X0 + "px";
+  el.style.width = g.w + "px";
+  el.style.height = g.h + "px";
   if (src) {
     const img = new Image();
     img.alt = "";
     img.draggable = false;
     img.src = src;
-    img.style.width = w + "px";
-    img.style.left = -index * stripW + "px";
-    face.append(img);
+    el.append(img);
   }
-  return face;
+  return el;
 }
-function beginTurn(dir) {
+function curlBand(parent) {
+  const band = document.createElement("i");
+  band.className = "curl-band";
+  parent.append(band);
+  return band;
+}
+function beginTurn(dir, grab, hover = false) {
   if (turn || !allowed(dir)) return false;
   const target = adjacent(dir),
     from = positions(current),
     to = positions(target);
-  let front, back;
-  const w = book.clientWidth / (single ? 1 : 2),
-    sw = w / STRIPS;
-  if (single) {
-    front = from.left;
-    back = to.left;
-    showPage($("left"), to.left);
-  } else if (dir === 1) {
-    front = from.left;
-    back = to.right;
-    showPage($("left"), to.left);
-  } else {
-    front = from.right;
-    back = to.left;
-    showPage($("right"), to.right);
-  }
+  let front, back, under;
+  if (single) [front, back, under] = [from.left, to.left, $("left")];
+  else if (dir === 1) [front, back, under] = [from.left, to.right, $("left")];
+  else [front, back, under] = [from.right, to.left, $("right")];
   if (!front) {
-    goto(target);
+    if (!hover) goto(target);
     return false;
   }
+  const g = curlBox(dir);
+  showPage(under, single ? to.left : dir === 1 ? to.left : to.right);
   const leaf = document.createElement("div");
-  leaf.className = "mesh-leaf";
-  const shadow = document.createElement("div");
-  shadow.className = "mesh-shadow";
-  book.append(shadow, leaf);
-  const pieces = [];
-  const frontSrc = pageURL(front),
-    backSrc = pageURL(back);
-  for (let i = 0; i < STRIPS; i++) {
-    const strip = document.createElement("div");
-    strip.className = "mesh-strip";
-    strip.style.width = sw + 0.8 + "px";
-    const fi = dir === 1 ? STRIPS - 1 - i : i,
-      bi = STRIPS - 1 - fi;
-    strip.append(
-      meshFace(frontSrc, fi, w, sw, false),
-      meshFace(backSrc, bi, w, sw, true),
-    );
-    leaf.append(strip);
-    pieces.push(strip);
-  }
+  leaf.className = "curl";
+  const cast = curlLayer(g, "", "curl-cast"),
+    sheet = curlLayer(g, pageURL(front), "curl-front " + (single ? "s" : dir === 1 ? "l" : "r")),
+    wrap = document.createElement("div"),
+    flap = curlLayer(g, pageURL(back), "curl-back");
+  wrap.className = "curl-wrap";
+  wrap.append(flap);
+  leaf.append(cast, sheet, wrap);
+  book.append(leaf);
+  book.classList.add("turning");
+  const G = grab || [g.free + (g.free > g.S ? -1 : 1), g.h - 1];
   turn = {
-    dir,
-    target,
-    leaf,
-    shadow,
-    pieces,
-    w,
-    sw,
-    progress: 0,
-    sounded: false,
-    raf: 0,
+    dir, target, leaf, shadow: cast, g, G, P: G.slice(), hover,
+    cast, sheet, wrap, flap,
+    castBand: curlBand(cast), flapBand: curlBand(flap),
+    progress: 0, sounded: false, raf: 0,
   };
   $("prev").disabled = $("next").disabled = true;
-  angle(0);
+  curlTo(G[0], G[1]);
   return true;
 }
-function angle(value) {
-  if (!turn) return;
-  const t = turn,
-    p = (t.progress = Math.max(0, Math.min(1, value))),
-    d = t.dir,
-    sw = t.sw,
-    w = t.w;
-  const hinge = single ? (d === 1 ? w : 0) : w;
-  const bend = Math.sin(Math.PI * p);
-  let x = hinge,
-    z = 0;
-  for (let i = 0; i < STRIPS; i++) {
-    // The turn angle varies continuously from the spine to the free edge.
-    const f = (i + 0.5) / STRIPS;
-    const theta =
-      Math.PI * p + bend * (1.23 * (f - 0.35) + 0.13 * Math.sin(f * Math.PI));
-    const vx = -d * Math.cos(theta) * sw,
-      vz = Math.sin(theta) * sw;
-    const cx = x + vx / 2,
-      cz = z + vz / 2;
-    const strip = t.pieces[i];
-    strip.style.left = cx - sw / 2 + "px";
-    strip.style.transform =
-      "translate3d(0,0," + cz + "px) rotateY(" + d * theta + "rad)";
-    strip.style.setProperty(
-      "--dark",
-      String(
-        Math.min(
-          0.38,
-          bend * (0.04 + 0.24 * Math.abs(Math.sin(theta)) + 0.06 * (1 - f)),
-        ),
-      ),
-    );
-    strip.style.setProperty(
-      "--back-dark",
-      String(Math.min(0.34, bend * (0.06 + 0.2 * Math.abs(Math.sin(theta))))),
-    );
-    x += vx;
-    z += vz;
+function curlClip(poly, M, n, sign) {
+  const side = (p) => sign * ((p[0] - M[0]) * n[0] + (p[1] - M[1]) * n[1]);
+  const out = [];
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length], sa = side(a), sb = side(b);
+    if (sa >= 0) out.push(a);
+    if (sa * sb < 0) {
+      const k = sa / (sa - sb);
+      out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]);
+    }
   }
-  const shadeWidth = w * (0.12 + 0.65 * bend);
-  t.shadow.style.width = shadeWidth + "px";
-  t.shadow.style.left = hinge - d * shadeWidth * (0.45 - p) + "px";
-  t.shadow.style.opacity = String(0.29 * bend);
-  if (p > 0.08 && !t.sounded) {
+  return out.length > 2
+    ? "polygon(" + out.map((p) => p[0].toFixed(2) + "px " + p[1].toFixed(2) + "px").join(",") + ")"
+    : "polygon(0 0,0 0,0 0)";
+}
+function curlTo(px, py) {
+  const t = turn;
+  if (!t) return;
+  const g = t.g, G = t.G;
+  let P = [px, Math.max(-g.h * 0.35, Math.min(g.h * 1.35, py))];
+  const toward = Math.sign(g.S - g.free);
+  // Paper only folds back over itself, never outwards past its free edge.
+  if ((P[0] - G[0]) * toward < 0) P[0] = G[0];
+  // The leaf is bound at the spine: neither spine corner may end up on the folded side.
+  for (let k = 0; k < 3; k++)
+    for (const B of [[g.S, 0], [g.S, g.h]]) {
+      const r = Math.hypot(G[0] - B[0], G[1] - B[1]),
+        d = Math.hypot(P[0] - B[0], P[1] - B[1]);
+      if (d > r) P = [B[0] + ((P[0] - B[0]) * r) / d, B[1] + ((P[1] - B[1]) * r) / d];
+    }
+  t.P = P;
+  const reach = 2 * Math.abs(G[0] - g.S) || 1;
+  const p = (t.progress = Math.max(0, Math.min(1, ((P[0] - G[0]) * toward) / reach)));
+  const len = Math.hypot(P[0] - G[0], P[1] - G[1]);
+  if (len < 0.5) {
+    t.sheet.style.clipPath = "none";
+    t.flap.style.visibility = t.cast.style.visibility = "hidden";
+    return;
+  }
+  t.flap.style.visibility = t.cast.style.visibility = "visible";
+  const n = [(P[0] - G[0]) / len, (P[1] - G[1]) / len],
+    M = [(P[0] + G[0]) / 2, (P[1] + G[1]) / 2],
+    Ml = [M[0] - g.X0, M[1]],
+    rect = [[0, 0], [g.w, 0], [g.w, g.h], [0, g.h]];
+  const folded = curlClip(rect, Ml, n, -1);
+  t.sheet.style.clipPath = curlClip(rect, Ml, n, 1);
+  t.cast.style.clipPath = folded;
+  t.flap.style.clipPath = folded;
+  // Reflection across the fold line, written for an element whose origin sits at (X0, 0).
+  const a = 1 - 2 * n[0] * n[0], b = -2 * n[0] * n[1], d = 1 - 2 * n[1] * n[1],
+    m = 2 * (M[0] * n[0] + M[1] * n[1]);
+  t.flap.style.transform =
+    "matrix(" + [a, b, b, d, a * g.X0 + m * n[0] - g.X0, b * g.X0 + m * n[1]].map((v) => v.toFixed(5)).join(",") + ")";
+  const lift = Math.sin(Math.PI * Math.min(1, p * 1.15)),
+    width = Math.min(len / 2, g.w) + 2,
+    roll = Math.max(10, Math.min(46, len * 0.16));
+  const place = (band, angle, size) => {
+    band.style.left = Ml[0] + "px";
+    band.style.top = Ml[1] - 2 * g.h + "px";
+    band.style.height = 4 * g.h + "px";
+    band.style.width = size + "px";
+    band.style.transform = "rotate(" + angle + "rad)";
+  };
+  const back = Math.atan2(-n[1], -n[0]);
+  place(t.castBand, back, width);
+  t.castBand.style.background =
+    "linear-gradient(90deg,rgba(28,14,4," + (0.5 * lift + 0.12).toFixed(3) + "),rgba(28,14,4," +
+    (0.2 * lift + 0.04).toFixed(3) + ") " + roll * 0.7 + "px,transparent " + roll * 2.6 + "px)";
+  place(t.flapBand, back, width);
+  t.flapBand.style.background =
+    "linear-gradient(90deg,rgba(60,36,16,.34) 0,rgba(60,36,16,.12) " + roll * 0.35 + "px,rgba(255,250,235,.32) " +
+    roll * 0.9 + "px,rgba(255,250,235,.06) " + roll * 2.2 + "px,rgba(40,24,10," + (0.1 + 0.08 * lift).toFixed(3) + ") 100%)";
+  t.wrap.style.filter =
+    "drop-shadow(" + (n[0] * -4 * lift).toFixed(1) + "px " + (3 + 4 * lift).toFixed(1) + "px " +
+    (6 + 14 * lift).toFixed(1) + "px rgba(30,14,4," + (0.18 + 0.3 * lift).toFixed(3) + "))";
+  if (p > 0.08 && !t.sounded && !t.hover) {
     t.sounded = true;
     paperSound();
   }
 }
 function finishTurn(commit) {
   if (!turn) return;
-  const active = turn,
-    start = active.progress,
-    end = commit ? 1 : 0,
-    started = performance.now(),
-    duration = reduced ? 0 : Math.max(140, 680 * Math.abs(end - start));
-  cancelAnimationFrame(active.raf);
-  if (commit && !active.sounded) {
-    active.sounded = true;
+  const t = turn, g = t.g, G = t.G, start = t.P.slice(),
+    end = commit ? [2 * g.S - G[0], G[1]] : G.slice(),
+    lift = (G[1] > g.h / 2 ? -1 : 1) * g.h * (commit ? 0.2 : 0.04),
+    began = performance.now(),
+    span = Math.hypot(end[0] - start[0], end[1] - start[1]) / (2 * g.w),
+    duration = reduced ? 0 : Math.max(170, 760 * Math.min(1, span + 0.12));
+  cancelAnimationFrame(t.raf);
+  t.hover = false;
+  if (commit && !t.sounded) {
+    t.sounded = true;
     paperSound();
   }
   function frame(now) {
-    if (turn !== active) return;
-    const u = duration ? Math.min(1, (now - started) / duration) : 1;
-    const eased = u * u * (3 - 2 * u);
-    angle(start + (end - start) * eased);
+    if (turn !== t) return;
+    const u = duration ? Math.min(1, (now - began) / duration) : 1,
+      e = commit ? 1 - Math.pow(1 - u, 3) : u * u * (3 - 2 * u);
+    curlTo(start[0] + (end[0] - start[0]) * e, start[1] + (end[1] - start[1]) * e + Math.sin(Math.PI * e) * lift);
     if (u < 1) {
-      active.raf = requestAnimationFrame(frame);
+      t.raf = requestAnimationFrame(frame);
       return;
     }
-    active.leaf.remove();
-    active.shadow.remove();
+    t.leaf.remove();
+    book.classList.remove("turning");
     turn = null;
-    if (commit) current = active.target;
+    if (commit) current = t.target;
     renderPages();
     remember();
   }
-  active.raf = requestAnimationFrame(frame);
+  t.raf = requestAnimationFrame(frame);
 }
 async function flip(dir) {
+  if (turn?.hover) {
+    if (turn.dir === dir) return finishTurn(true);
+    cancelAnimationFrame(turn.raf);
+    turn.leaf.remove();
+    turn = null;
+    renderPages();
+  }
   if (flipping || turn || opening || !allowed(dir)) return;
   unlockAudio();
   flipping = true;
-  const t = adjacent(dir),
-    p = positions(t);
+  const t = adjacent(dir), p = positions(t);
   try {
     await Promise.all([preload(p.left), preload(p.right)]);
-    if (
-      !turn &&
-      !reader.hidden &&
-      !opening &&
-      allowed(dir) &&
-      adjacent(dir) === t &&
-      beginTurn(dir)
-    ) {
+    if (!turn && !reader.hidden && !opening && allowed(dir) && adjacent(dir) === t && beginTurn(dir))
       requestAnimationFrame(() => finishTurn(true));
-    }
   } finally {
     flipping = false;
   }
 }
-function dragHandle(el, dir) {
-  let x = 0,
-    dragging = false;
-  el.addEventListener("pointerdown", (e) => {
-    unlockAudio();
-    if (opening || flipping || !beginTurn(dir)) return;
-    dragging = true;
-    x = e.clientX;
-    el.setPointerCapture?.(e.pointerId);
-    e.preventDefault();
-  });
-  el.addEventListener("pointermove", (e) => {
-    if (dragging && turn) {
-      angle(
-        Math.abs(e.clientX - x) < 3
-          ? 0
-          : ((e.clientX - x) * dir) /
-              (book.clientWidth * (single ? 0.8 : 0.47)),
-      );
-      e.preventDefault();
-    }
-  });
-  el.addEventListener("pointerup", (e) => {
-    if (!dragging) return;
-    dragging = false;
-    let p = turn?.progress || 0;
-    finishTurn(p > 0.27 || Math.abs(e.clientX - x) < 8);
-  });
-  el.addEventListener("pointercancel", () => {
-    if (dragging) {
-      dragging = false;
-      finishTurn(false);
-    }
-  });
+function curlPoint(e) {
+  const r = book.getBoundingClientRect();
+  return [e.clientX - r.left, e.clientY - r.top];
 }
-dragHandle($("drag-next"), 1);
-dragHandle($("drag-prev"), -1);
+// Which leaf a point would lift: the outer part of either page, never the strip along the spine.
+function curlSide(x, y) {
+  const W = book.clientWidth, h = book.clientHeight;
+  if (y < 0 || y > h || x < 0 || x > W) return 0;
+  if (single) return x < W / 2 ? (allowed(1) ? 1 : 0) : allowed(-1) ? -1 : 0;
+  const w = W / 2;
+  if (x < w * 0.82) return allowed(1) && positions(current).left ? 1 : 0;
+  if (x > w * 1.18) return allowed(-1) && positions(current).right ? -1 : 0;
+  return 0;
+}
+function curlReady(dir) {
+  const to = positions(adjacent(dir)), from = positions(current);
+  return [from.left, from.right, to.left, to.right].every((n) => !n || pageURL(n));
+}
+let curlDrag = null;
+book.addEventListener("pointerdown", (e) => {
+  if (opening || flipping || reader.hidden || e.button > 0 || (turn && !turn.hover)) return;
+  const [x, y] = curlPoint(e), dir = turn ? turn.dir : curlSide(x, y);
+  if (!dir) return;
+  unlockAudio();
+  if (!turn && (!curlReady(dir) || !beginTurn(dir, [x, Math.max(1, Math.min(book.clientHeight - 1, y))]))) {
+    if (!curlReady(dir)) flip(dir);
+    return;
+  }
+  cancelAnimationFrame(turn.raf);
+  turn.hover = false;
+  curlDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, at: performance.now(), vx: 0, lx: e.clientX, lt: performance.now() };
+  book.setPointerCapture?.(e.pointerId);
+  e.preventDefault();
+});
+book.addEventListener("pointermove", (e) => {
+  const [x, y] = curlPoint(e);
+  if (curlDrag && turn && e.pointerId === curlDrag.id) {
+    const now = performance.now();
+    curlDrag.vx = (e.clientX - curlDrag.lx) / Math.max(1, now - curlDrag.lt);
+    curlDrag.lx = e.clientX;
+    curlDrag.lt = now;
+    curlTo(x, y);
+    e.preventDefault();
+    return;
+  }
+  if (e.pointerType !== "mouse" || opening || flipping || reader.hidden) return;
+  // A mouse near an outer corner lifts it a little, like a reader taking hold of the page.
+  const g1 = curlBox(1), gm = curlBox(-1), h = book.clientHeight;
+  let hit = null;
+  for (const [dir, g] of [[1, g1], [-1, gm]])
+    for (const cy of [0, h])
+      if (Math.hypot(x - g.free, y - cy) < CURL_HOVER && (!single || (dir === 1 ? x < g.w / 2 : x > g.w / 2)))
+        hit = { dir, corner: [g.free + (g.free > g.S ? -1 : 1), cy ? h - 1 : 1] };
+  if (turn?.hover) {
+    if (hit && hit.dir === turn.dir && Math.abs(hit.corner[1] - turn.G[1]) < 2) {
+      cancelAnimationFrame(turn.raf);
+      return curlTo(x, y);
+    }
+    return finishTurn(false);
+  }
+  if (!hit || turn || !allowed(hit.dir) || !curlReady(hit.dir) || curlSide(x, y) !== hit.dir) return;
+  if (beginTurn(hit.dir, hit.corner, true)) curlTo(x, y);
+});
+book.addEventListener("pointerleave", () => {
+  if (turn?.hover && !curlDrag) finishTurn(false);
+});
+function curlRelease(e, cancelled) {
+  if (!curlDrag || e.pointerId !== curlDrag.id) return;
+  const drag = curlDrag;
+  curlDrag = null;
+  if (!turn) return;
+  const toward = Math.sign(turn.g.S - turn.g.free),
+    moved = Math.hypot(e.clientX - drag.x, e.clientY - drag.y),
+    tap = moved < 7 && performance.now() - drag.at < 400;
+  finishTurn(!cancelled && (tap || turn.progress > 0.42 || (drag.vx * toward > 0.45 && turn.progress > 0.04)));
+}
+book.addEventListener("pointerup", (e) => curlRelease(e, false));
+book.addEventListener("pointercancel", (e) => curlRelease(e, true));
+$("drag-next").onclick = (e) => { if (!e.detail) flip(1); };
+$("drag-prev").onclick = (e) => { if (!e.detail) flip(-1); };
 async function flyCover(from, to, src) {
   if (reduced || !from || !to || !Element.prototype.animate) return;
   const f = new Image();
