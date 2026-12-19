@@ -34,7 +34,7 @@
 
 # English
 
-> **Try it first:** the public demo at **[jeeltayibeentv.web.app](https://jeeltayibeentv.web.app)** shows both themes and the live TV with free sample films. It is a read-only showcase: accounts and the admin panel are only available once you install the CMS yourself.
+> **Try it first:** the public demo at **[jeeltayibeentv.web.app](https://jeeltayibeentv.web.app)** shows both themes, the live TV, the video library, two magazines and a game. It is a static showcase: any name and password let you in, and the admin panel is only available once you install the CMS yourself.
 
 ## Contents
 
@@ -326,8 +326,6 @@ Third-party components keep their own licenses:
 - **Cairo, Inter and VT323 fonts** (`assets/fonts`), SIL Open Font License 1.1
 - **Page-flip sounds** (`magazine-assets`) by Wandering Door Games, CC BY-SA 4.0 (see `magazine-assets/AUDIO-CREDITS.txt`)
 
-The [public demo](https://jeeltayibeentv.web.app) plays short excerpts of open movies by the **Blender Foundation** (Big Buck Bunny, Elephants Dream, Tears of Steel, Sintel), licensed under Creative Commons Attribution; details in [jeeltayibeen-demo](https://github.com/jeeltayibeen/jeeltayibeen-demo).
-
 Channel names and logos (Spacetoon, MBC3, Arteenz, Space Power…) are trademarks of their respective owners. They are shown for nostalgic, non-commercial reference only and are **not** covered by the MIT License. No videos, songs, magazines or games are distributed with this project.
 
 <p align="right"><a href="#arabic">العربية ↓</a></p>
@@ -342,7 +340,7 @@ Channel names and logos (Spacetoon, MBC3, Arteenz, Space Power…) are trademark
 
 **تلفاز جيل الطيبين** نظام مجاني ومفتوح المصدر لإنشاء موقع تلفاز عربي يعيدك إلى زمن الطفولة: قنوات مباشرة، مكتبة فيديو، مجلات، كاريوكي وألعاب قديمة، مع واجهتين ولوحة إدارة سهلة.
 
-> **جرّبه أولاً:** النسخة التجريبية العامة على **[jeeltayibeentv.web.app](https://jeeltayibeentv.web.app)** تعرض الواجهتين والتلفاز المباشر بأفلام حرة للتجربة. هي نسخة عرض فقط: الحسابات ولوحة الإدارة متاحة بعد تثبيت النظام على جهازك.
+> **جرّبه أولاً:** النسخة التجريبية العامة على **[jeeltayibeentv.web.app](https://jeeltayibeentv.web.app)** تعرض الواجهتين والتلفاز المباشر ومكتبة الفيديو ومجلتين ولعبة. هي نسخة عرض ثابتة: أي اسم وكلمة مرور يسمحان بالدخول، ولوحة الإدارة متاحة فقط بعد تثبيت النظام على جهازك.
 
 ## المحتويات
 
@@ -540,8 +538,6 @@ python tools/make_previews.py
 الكود المصدري منشور بترخيص **[MIT](LICENSE)**: يمكنك استخدامه وتعديله ونشره بحرية، حتى لأغراض تجارية، بشرط الإبقاء على إشعار حقوق النشر.
 
 المكونات الخارجية تحتفظ بتراخيصها: **PDF.js** و **JSNES** (Apache 2.0)، وخطوط **Cairo** و **Inter** و **VT323** (SIL OFL 1.1)، وأصوات تقليب الصفحات (CC BY-SA 4.0).
-
-تعرض [النسخة التجريبية](https://jeeltayibeentv.web.app) مقاطع قصيرة من أفلام حرة لمؤسسة **Blender** (Big Buck Bunny و Elephants Dream و Tears of Steel و Sintel) بترخيص المشاع الإبداعي CC BY، والتفاصيل في [jeeltayibeen-demo](https://github.com/jeeltayibeen/jeeltayibeen-demo).
 
 أسماء القنوات وشعاراتها (سبيستون، MBC3، آرتينز، سبيس باور…) علامات مملوكة لأصحابها، وتُعرض لأغراض الحنين غير التجارية فقط، ولا يشملها ترخيص MIT. لا يوزع هذا المشروع أي فيديوهات أو أغانٍ أو مجلات أو ألعاب.
 
